@@ -1,0 +1,31 @@
+services:
+  docgen-api:
+    build: .
+    ports:
+      - "8000:8000"
+      - "5678:5678"
+    environment:
+      - LLM_BASE_URL=https://vllm-api.scch.at/v1
+      - LLM_MODEL=Qwen/Qwen3.6-27B-FP8
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=gpt-5.4
+      - KNOWLEDGE_BASE_ROOT=/kb
+    command: ["python3", "-m", "debugpy", "--listen", "0.0.0.0:5678", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    restart: unless-stopped
+    # Use default network instead of host mode
+    volumes:
+      - kb_data:/kb
+      # Optional hot reload for local development:
+      # - ./:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Optional: Add volume for temporary files if needed
+    # volumes:
+    #   - ./temp:/tmp
+
+volumes:
+  kb_data:
