@@ -1,0 +1,1 @@
+If this directory involves genuine code behavior (not just configuration, build, or deployment files), include a Mermaid sequence diagram visualizing a key interaction or workflow between the classes/components in this directory. {{SEQUENCE_SCOPE_NOTE}} Omit it if this directory doesn't genuinely involve code behavior worth sequencing.

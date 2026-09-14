@@ -1,0 +1,1 @@
+If this repository involves genuine code behavior (not just configuration, build, or deployment files), include a Mermaid sequence diagram visualizing a key interaction or workflow between its main components. {{SEQUENCE_SCOPE_NOTE}} Omit it if the repository doesn't genuinely involve code behavior worth sequencing.

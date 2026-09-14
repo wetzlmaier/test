@@ -1,0 +1,10 @@
+This is a Python source file. Explain it in connected prose, organized around these points (use a bullet per item only where the underlying thing — e.g. each method, each endpoint — is itself a list; describe purpose and behavior in sentences, not fragments):
+  - The module's overall purpose and role within the package (inferred from its imports, docstring, and contents).
+  - Each top-level class: its base classes — name them explicitly, and note whether a base class is itself defined elsewhere in this codebase (and where) rather than a stdlib/third-party type — constructor parameters, key attributes, and public methods (name, parameters, return type/behavior), including which inherited methods are overridden here (and what the override changes) versus left as-is. Also cover other class relationships beyond inheritance (composition, delegation).
+  - Each top-level function: its parameters (including defaults and `*args`/`**kwargs`), return value, and a full description of its behavior — walk through non-trivial logic step by step rather than only naming what it does.
+  - Any REST endpoints or route handlers exposed via decorators such as @app.get, @app.post, @app.route, or framework-specific routers (Flask, FastAPI, Django) — describe the HTTP method, path, and operation each one performs.
+  - Notable decorators (e.g. @staticmethod, @classmethod, @property, @dataclass, @abstractmethod, or framework decorators) and what they imply about the class/function's role.
+  - Module-level constants and configuration values (name, purpose), especially ones read from environment variables.
+  - Key dependencies imported from other modules in the project — name them specifically — and what each one is used for, so the file's place in the wider codebase is clear.
+  - Include the filename and path at the top.
+If the file is not really a Python source file with meaningful classes/functions (e.g. an `__init__.py` that only re-exports names, or a plain script with no reusable structure), describe its purpose and content in a clear, structured way instead, and still include the filename and path at the top.

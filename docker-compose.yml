@@ -3,20 +3,24 @@ services:
     build: .
     ports:
       - "8000:8000"
-      - "5678:5678"
     environment:
       - LLM_BASE_URL=https://vllm-api.scch.at/v1
-      - LLM_MODEL=Qwen/Qwen3.6-27B-FP8
+      - LLM_MODEL=Qwen/Qwen3.8-27B-FP8 - Reasoning OFF
+      - LLM_API_KEY=${LLM_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - OPENAI_MODEL=gpt-5.4
       - KNOWLEDGE_BASE_ROOT=/kb
-    command: ["python3", "-m", "debugpy", "--listen", "0.0.0.0:5678", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+      # resources/prompts/ can hold several doctypes side by side (see resources/prompts/general/ for the
+      # built-in set, and add e.g. resources/prompts/company/ alongside it for a customer-specific one).
+      # Callers pick a doctype per request via the 'doctype' field on /generate-docs and
+      # /generate-multirepo-docs; DEFAULT_DOCTYPE is only the server-wide fallback used when a request
+      # doesn't specify one. Override in a .env file or the shell environment to change that fallback.
+      - DEFAULT_DOCTYPE=${DEFAULT_DOCTYPE:-general}
     restart: unless-stopped
     # Use default network instead of host mode
     volumes:
       - kb_data:/kb
-      # Optional hot reload for local development:
-      # - ./:/app
+      - docgen_state:/app/.docgen_state
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
@@ -29,3 +33,4 @@ services:
 
 volumes:
   kb_data:
+  docgen_state:

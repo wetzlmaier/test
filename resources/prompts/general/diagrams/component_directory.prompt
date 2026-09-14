@@ -1,0 +1,5 @@
+Include a Mermaid diagram of this directory at whichever level of abstraction actually fits what it contains:
+- If this directory's own relevant content is genuine classes/components with no further meaningful substructure beneath them, diagram those classes/components and the relationships between them directly — use Mermaid's 'classDiagram' syntax if they are actual classes; otherwise, {{FLOWCHART_SYNTAX_NOTE}}
+- If instead this directory mainly groups several subsystem-like subdirectories (e.g. this is a 'src' directory containing separate 'ui/' and 'service/' subdirectories), treat each such subdirectory as a single box representing what it does as a whole, rather than drilling down into the individual classes buried inside it — the same higher-abstraction approach a repository-level diagram uses. Use Mermaid's 'flowchart TD' syntax for this case: {{FLOWCHART_SYNTAX_NOTE}}
+
+{{COMPONENT_SCOPE_NOTE}} Omit the diagram entirely only if this directory has nothing meaningfully connected to diagram at all.

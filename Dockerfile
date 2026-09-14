@@ -19,13 +19,16 @@ COPY requirements.txt .
 RUN python3 -m pip install --no-cache-dir -r requirements.txt
 
 # Copy the application code
-COPY app.py .
+COPY . .
 
 # Create a non-root user for security
 RUN useradd --create-home --shell /bin/bash appuser
 
-# Create knowledge base directory and set permissions
-RUN mkdir -p /kb && chown -R appuser:appuser /kb && chown -R appuser:appuser /app
+# Create knowledge base and persistent state directories and set permissions. The state directory must
+# exist (owned by appuser) in the image *before* the named volume is first attached in docker-compose.yml —
+# Docker initializes a fresh named volume by copying the image's directory at that mount point, ownership
+# included, so without this the volume would be created owned by root and appuser couldn't write to it.
+RUN mkdir -p /kb /app/.docgen_state && chown -R appuser:appuser /kb && chown -R appuser:appuser /app
 
 USER appuser
 

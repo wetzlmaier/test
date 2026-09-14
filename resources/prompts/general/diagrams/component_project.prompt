@@ -1,0 +1,1 @@
+Include a Mermaid diagram visualizing how the repositories relate to and depend on each other (e.g. a dependency graph). {{FLOWCHART_SYNTAX_NOTE}} Each node is a whole repository named by its business purpose — never a build/deployment file or pipeline stage within one.

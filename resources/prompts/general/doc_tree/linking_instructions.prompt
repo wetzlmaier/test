@@ -1,0 +1,9 @@
+Notes you may link to (use the exact target shown, in the form [shown text](target)):
+{{LINK_TARGETS}}
+
+Linking rules:
+- When your text mentions a file, class, function, REST endpoint, or concept documented in one of the notes listed above, insert a Markdown link [shown text](target) using the exact target path given — never invent a path that isn't listed.
+- The child directory summaries below may already contain links reaching deeper into the repository than the notes listed above (e.g. a specific file inside a subdirectory). If your text discusses that same underlying file, class, or concept, reuse that exact link target directly instead of only linking to the subdirectory's own note.
+- Only link a distinct mention once nearby; keep linking natural and unobtrusive rather than mechanical.
+- Links belong inside your prose sentences where a file/subdirectory is actually discussed, not tacked on as a separate list at the end.
+- Never wrap a link in backticks — write [shown text](target), not `[shown text](target)`; backticks turn it into literal text instead of a clickable link.

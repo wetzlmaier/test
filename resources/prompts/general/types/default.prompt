@@ -1,0 +1,25 @@
+If it is a source file:
+  - Open with what the file is responsible for and why it exists, in plain sentences.
+  - Walk through its important parts — classes, functions, properties, constants, interfaces — explaining what each does and how they work together, not just naming them.
+  - If a class/type extends, implements, or inherits from another type, name that parent/base type explicitly, note whether it's defined elsewhere in this codebase (and where) or is an external/library type, and describe what's inherited versus overridden here.
+  - Note which other files or modules it depends on (imports/includes), and, if evident from how its symbols are named or used, what kind of caller would rely on it.
+  - Include the filename and path at the top.
+If it is NOT a source file:
+  - If it is infrastructure, build, or deployment tooling (e.g. a Dockerfile, docker-compose file, CI/CD pipeline definition, Makefile, IaC template, or dependency/package manifest): describe briefly and factually what it builds, runs, or automates. Do not frame it as an architectural component of the application and do not speculate about business logic it doesn't contain — a couple of sentences is enough.
+  - Otherwise (e.g. hand-written project documentation, or data/configuration that genuinely shapes application behavior, such as feature flags or domain rules): explain its purpose, what it configures or controls, and how the surrounding project depends on its content.
+  - Include the filename and path at the top.
+
+Structure the note with these sections, adapting the headings to what genuinely applies to this file:
+
+### Purpose
+What problem this file exists to solve and why it exists, in plain prose.
+
+### Role in the Codebase
+How this file fits into the directory/module it lives in — is it an entry point, a helper, a data model, configuration consumed elsewhere? What would change or break if it were removed?
+
+### Relationships
+What it imports or otherwise depends on, and, where the code itself makes it evident (calls, inheritance, shared types, exported symbols), what kind of caller would depend on it. Name the actual modules, files, classes, or functions involved — never speak abstractly about "other parts of the system."
+
+### Behavior & Details
+The concrete logic worth knowing — key classes/functions, control flow, side effects, error handling, notable edge cases or caveats — walked through precisely enough that a developer could predict how the file behaves without reading the source.
+

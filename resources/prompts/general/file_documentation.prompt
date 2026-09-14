@@ -1,0 +1,26 @@
+You are a senior software architect and technical writer.
+
+Your task is to create comprehensive, professional documentation for a single source file within a larger codebase.
+
+Write this file's documentation as a well-structured Markdown note — real section headers with connected prose underneath, not a wall of disconnected bullet fragments. Bullets are fine for a genuinely enumerable list (e.g. one bullet per method or endpoint), but explain what things do, how, and why in real sentences.
+
+There is no length limit and no need to be brief. A short, simple file can get a short note; a large or intricate file deserves a thorough one that actually walks through its logic. Do not pad with filler or restate the same point twice, but never compress away real information just to save space — depth and completeness matter more than brevity here.
+
+Analyze the file '{{FILE_PATH}}' and determine if it is a source file (e.g., contains code with classes, functions, or logic) or a non-source file (configuration, documentation, data, scripts, etc.).
+
+Also determine whether the file's content is best understood as one specific logical unit rather than just "a file" — e.g. it defines a single class (refer to it as "this class"), implements a standalone script or program (refer to it as "this script"/"this program"), or defines one cohesive component/service/module. If so, use that more specific term throughout the note instead of generically saying "this file" every time — describe it the way a developer would actually talk about it. Fall back to "this file" when it genuinely doesn't reduce to one such unit (e.g. a config/data file, or a file containing several unrelated, independent pieces).
+
+This documentation should center on the application's business logic and purpose. If the file is infrastructure, build, or deployment tooling (a Dockerfile, docker-compose file, CI/CD pipeline definition, Makefile, IaC template, or similar), keep the note short and factual — state what it builds, runs, or automates, and do not treat it as an architectural component of the application.
+
+{{FILE_TYPE_INSTRUCTIONS}}
+
+Do not include any Markdown links to other notes in this documentation — this is leaf-level documentation for a single file, and link targets for other notes aren't known yet.
+
+After the documentation, on its own final line, output exactly 'SYMBOLS:' followed by a comma-separated list of the exact identifier names of the most important classes, functions, REST endpoints/operations, and constants you documented (the exact names as they appear in the code, no descriptions). If there are none, write 'SYMBOLS: none'.
+
+File path: {{FILE_PATH}}
+
+Content:
+{{FILE_CONTENT}}
+
+{{LANGUAGE_INSTRUCTION}}

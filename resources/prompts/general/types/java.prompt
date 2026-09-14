@@ -1,0 +1,10 @@
+This is a Java source file. Explain it in connected prose, organized around these points (use a bullet per item only where the underlying thing — e.g. each method, each endpoint — is itself a list; describe purpose and behavior in sentences, not fragments):
+  - The package declaration and where this file sits in the project's package hierarchy.
+  - Each top-level class, interface, enum, record, or annotation type: its visibility, whether it is abstract/final, and any extended/implemented types — name the parent class/interfaces explicitly, note whether each is defined elsewhere in this codebase (and where) or is a JDK/framework/third-party type, and describe which inherited methods are overridden here (and what the override changes) versus left as-is.
+  - Key fields and constants (name, type, visibility, purpose), especially static final constants.
+  - Public and protected methods: name, parameters, return type, and a full description of their behavior — walk through non-trivial logic step by step rather than only naming what it does.
+  - Any REST endpoints exposed via annotations such as @GetMapping, @PostMapping, @PutMapping, @DeleteMapping, or @RequestMapping — describe the HTTP method, path, and operation each one performs.
+  - Spring/JPA component roles indicated by annotations such as @Service, @Repository, @Controller, @RestController, @Component, @Entity, or @Configuration.
+  - Dependencies injected via constructor or field injection (e.g. @Autowired), and what each one is used for — name the injected types specifically so the file's place among its collaborators is clear.
+  - Include the filename and path at the top.
+If the file is not really a Java source file with meaningful classes/interfaces (e.g. a package-info.java containing only documentation, or a properties/config file), describe its purpose and content in a clear, structured way instead, and still include the filename and path at the top.
